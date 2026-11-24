@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Implementação de IA com acompanhamento · Imanto</title>
+<meta name="description" content="Montamos com você a estrutura de IA do seu negócio: site, WhatsApp, e-mail e um assistente. Tudo no seu nome, com treino e acompanhamento até você operar sozinha.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#070725">
+<link rel="canonical" href="https://imanto.com.br/infraestrutura-ia/">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/imanto-favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/imanto-favicon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Imanto">
+<meta property="og:title" content="Sua estrutura de IA, no seu nome, com você no comando">
+<meta property="og:description" content="Site, WhatsApp, e-mail e um assistente de IA montados com você. Treino e acompanhamento até você operar sozinha.">
+<meta property="og:url" content="https://imanto.com.br/infraestrutura-ia/">
+<meta property="og:image" content="https://imanto.com.br/assets/imanto-og.jpg">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#070725; --navy2:#160A33; --base:#F4F5FF; --card:#FFFFFF; --ink:#10122E; --soft:#4A4F7A; --line:#DCDFF3;
+  --blue:#2D4BFF; --purple:#7B3FF2; --magenta:#FF3B6B; --on-navy:#F4F5FF; --on-navy-soft:#C3C7EC; --wa:#128C4B;
+  --grad:linear-gradient(100deg,#2D4BFF,#7B3FF2 55%,#FF3B6B);
+  --f-title:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--base);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--f-title);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(32px,6.2vw,52px);font-weight:700}
+h2{font-size:clamp(26px,4.4vw,36px);font-weight:700}
+h3{font-size:19px;font-weight:600}
+p{margin:0}
+.in{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.narrow{max-width:720px}
+section{padding-block:72px}
+.stack{display:grid;gap:18px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--purple)}
+.lead{font-size:19px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;background:var(--wa);color:#fff;font-family:var(--f-title);font-weight:600;font-size:18px;text-decoration:none;box-shadow:0 8px 24px rgba(18,140,75,.28);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--magenta);outline-offset:3px}
+.btn svg{width:22px;height:22px;fill:currentColor;flex:none}
+.cta-note{font-size:14px;color:var(--soft)}
+/* topo */
+.top{background:var(--navy);padding-block:18px}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.top img{height:28px;width:auto}
+.top a.small{color:var(--on-navy-soft);font-size:14px;text-decoration:none}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 85% 0%,#2a1460 0%,var(--navy2) 40%,var(--navy) 75%);color:var(--on-navy);padding-block:56px 80px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--grad)}
+.hero .stack{max-width:760px;gap:22px}
+.hero .eyebrow{color:#B9A6FF}
+.hero .lead{color:var(--on-navy-soft)}
+.hl{background:linear-gradient(100deg,#7D93FF,#B08BFF 55%,#FF7A9A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .cta-note{color:var(--on-navy-soft)}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ticks li{display:flex;gap:12px;align-items:flex-start}
+.ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border-radius:50%;background:var(--grad);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M8.2 13.6 4.6 10l-1.4 1.4 5 5 9-9-1.4-1.4z' fill='black'/%3E%3C/svg%3E") center/16px no-repeat,linear-gradient(#000,#000);-webkit-mask-composite:xor;mask-composite:exclude}
+.hero .ticks li::before{background:#B9A6FF}
+/* dores */
+.pains{display:grid;gap:12px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+/* grade de cartões */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:8px;align-content:start;min-width:0}
+.card .tag{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.card p{color:var(--soft);font-size:16px}
+/* passos */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 20px 74px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:20px;top:20px;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--f-title);font-weight:700;display:grid;place-items:center}
+.steps .when{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--purple)}
+.steps p{color:var(--soft);font-size:16px}
+/* faixa escura */
+.dark{background:var(--navy);color:var(--on-navy)}
+.dark .lead,.dark p{color:var(--on-navy-soft)}
+.dark .eyebrow{color:#B9A6FF}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.col{border-radius:16px;padding:22px;display:grid;gap:10px;align-content:start}
+.col.them{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12)}
+.col.us{background:rgba(123,63,242,.16);border:1px solid #7B3FF2}
+.col ul{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--on-navy-soft)}
+.col.us ul{color:var(--on-navy)}
+/* regras */
+.rule{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.rule b{font-family:var(--f-title)}
+.lock{flex:none;width:36px;height:36px;border-radius:10px;background:#ECE7FE;display:grid;place-items:center}
+.lock svg{width:18px;height:18px;fill:var(--purple)}
+/* caso e autoridade */
+.case{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;gap:14px;position:relative}
+.case::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:4px;border-radius:0 4px 4px 0;background:var(--grad)}
+.case .who{font-size:14px;color:var(--soft)}
+.author{display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:center}
+.author img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 2px var(--purple)}
+/* investimento sem preço */
+.invest{background:var(--card);border:2px solid var(--purple);border-radius:20px;padding:28px;display:grid;gap:16px}
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+summary{cursor:pointer;font-family:var(--f-title);font-weight:600;font-size:18px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--purple);font-size:24px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding-bottom:16px;color:var(--soft)}
+.faq{display:grid;gap:10px}
+/* final */
+.final{background:var(--navy);color:var(--on-navy);text-align:left}
+.final .lead{color:var(--on-navy-soft)}
+footer{background:var(--navy);color:var(--on-navy-soft);font-size:14px;padding-block:28px 36px;border-top:1px solid rgba(255,255,255,.08)}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+footer a{color:var(--on-navy-soft)}
+footer img{height:24px;width:auto}
+/* botão fixo no celular */
+.float{position:fixed;left:0;right:0;bottom:0;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(7,7,37,.94);display:none;z-index:20}
+.float .btn{width:100%;min-height:52px;font-size:17px}
+@media (max-width:760px){
+  section{padding-block:56px}
+  .grid,.compare{grid-template-columns:1fr}
+  .author{grid-template-columns:1fr}
+  .float{display:block}
+  body{padding-bottom:76px}
+}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="in">
+  <img src="/logo-kit/imanto-h-branco.svg" alt="Imanto">
+  <a class="small" href="#como-funciona">Como funciona</a>
+</div></div>
+
+<header class="hero"><div class="in"><div class="stack">
+  <span class="eyebrow">Implementação de IA com acompanhamento</span>
+  <h1>Sua estrutura de IA montada com você, no seu nome, e <span class="hl">você no comando</span>.</h1>
+  <p class="lead">Site, WhatsApp, e-mail e um assistente de IA para o seu negócio.</p>
+  <p class="lead">A gente monta com você do lado e acompanha até você operar sozinha.</p>
+  <ul class="ticks">
+    <li>Tudo fica no seu nome: contas, site e dados.</li>
+    <li>Sem mensalidade com a gente depois que termina.</li>
+    <li>Feito para quem atende pessoas e não é de tecnologia.</li>
+  </ul>
+  <div><a class="btn js-wa" href="https://wa.me/5531960000391?text=Ol%C3%A1!%20Quero%20falar%20com%20um%20consultor%20sobre%20a%20implementa%C3%A7%C3%A3o%20de%20IA."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4.1.1.1.8-.1 1.4z"/></svg>Falar com um consultor</a></div>
+  <p class="cta-note">Conversa de diagnóstico pelo WhatsApp, sem compromisso.</p>
+</div></div></header>
+
+<section><div class="in narrow stack">
+  <span class="eyebrow">Você se reconhece?</span>
+  <h2>A agenda é sua, mas o WhatsApp manda no seu dia.</h2>
+  <div class="pains">
+    <div class="pain">Você responde mensagem entre uma sessão e outra.</div>
+    <div class="pain">Muita gente pergunta como funciona e some.</div>
+    <div class="pain">Falta e remarcação bagunçam a sua semana.</div>
+    <div class="pain">O site está parado porque mexer nele depende de alguém.</div>
+    <div class="pain">Você sabe que a IA ajudaria, mas não sabe por onde começar.</div>
+  </div>
+  <p class="lead">Em clínicas e consultórios do Brasil, 87% agendam e 86% confirmam consultas pelo WhatsApp, muitas vezes à mão (Panorama Doctoralia e Feegow, 2026).</p>
+</div></section>
+
+<section style="padding-top:0"><div class="in stack">
+  <span class="eyebrow">O que a gente monta</span>
+  <h2>Uma estrutura completa, desenhada a partir do que você precisa.</h2>
+  <p class="lead">A base vem sempre. Os módulos são escolhidos na conversa de diagnóstico.</p>
+  <div class="grid">
+    <div class="card"><span class="tag">Base</span><h3>Sua assistente de IA</h3><p>O Claude instalado no seu computador, configurado para entender o seu negócio, o seu jeito de falar e os seus clientes.</p></div>
+    <div class="card"><span class="tag">Base</span><h3>Cópia de segurança todo dia</h3><p>Tudo guardado num cofre na nuvem, com cópia automática. Se algo der errado, volta como estava.</p></div>
+    <div class="card"><span class="tag">Módulo</span><h3>Site no seu domínio</h3><p>No ar, com o seu endereço. Para mudar um texto, você pede à IA e pronto.</p></div>
+    <div class="card"><span class="tag">Módulo</span><h3>WhatsApp que agenda e lembra</h3><p>Responde dúvidas de logística, manda horários e o link para agendar, e lembra a pessoa da sessão.</p></div>
+    <div class="card"><span class="tag">Módulo</span><h3>E-mail profissional</h3><p>E-mail com o seu domínio e respostas prontas no seu tom.</p></div>
+    <div class="card"><span class="tag">Módulo</span><h3>Assistente no celular</h3><p>Um agente que mora num servidor seu e responde no Telegram ou no WhatsApp. Você pede tarefas de qualquer lugar.</p></div>
+    <div class="card"><span class="tag">Módulo</span><h3>Loja ou venda online</h3><p>Seus cursos, produtos ou sessões à venda, ligados à sua IA.</p></div>
+    <div class="card"><span class="tag">Módulo</span><h3>Conteúdo no seu tom</h3><p>A IA prepara posts e e-mails do jeito que você escreve. Você revisa e publica.</p></div>
+  </div>
+</div></section>
+
+<section id="como-funciona" style="padding-top:0"><div class="in narrow stack">
+  <span class="eyebrow">Como funciona</span>
+  <h2>Quatro semanas para montar. Noventa dias de acompanhamento.</h2>
+  <ol class="steps">
+    <li><span class="when">Antes de começar</span><h3>Conversa de diagnóstico</h3><p>Um consultor entende a sua rotina e desenha com você o que entra na sua estrutura.</p></li>
+    <li><span class="when">Semana 1</span><h3>Suas contas, no seu nome</h3><p>A gente cria tudo junto, ao vivo. Você fica com as senhas e a verificação no seu celular.</p></li>
+    <li><span class="when">Semanas 2 e 3</span><h3>Montagem e treino</h3><p>A gente monta os módulos e, nas sessões ao vivo, você aprende a pedir as coisas para a IA.</p></li>
+    <li><span class="when">Semana 4</span><h3>Você no comando</h3><p>Você faz sozinha, com a gente do lado. Entregamos o manual do seu sistema.</p></li>
+    <li><span class="when">90 dias</span><h3>Acompanhamento</h3><p>Sessões a cada 15 dias e dúvidas por mensagem, até você se sentir segura. Mais 1 ano de acesso às aulas gravadas.</p></li>
+  </ol>
+</div></section>
+
+<section class="dark"><div class="in stack">
+  <span class="eyebrow">Por que é diferente</span>
+  <h2>Você fica com a estrutura. E sabe usar.</h2>
+  <div class="compare">
+    <div class="col them"><h3>O que costuma ser oferecido</h3><ul><li>Robô de WhatsApp alugado por mês</li><li>Conta no nome do fornecedor</li><li>Parou de pagar, parou de funcionar</li><li>Um canal só</li><li>Você continua sem saber mexer</li></ul></div>
+    <div class="col us"><h3>Implementação com acompanhamento</h3><ul><li>Pagamento único, sem mensalidade com a gente</li><li>Tudo no seu nome</li><li>Continua funcionando sem depender de ninguém</li><li>Site, WhatsApp, e-mail e assistente juntos</li><li>Você aprende a operar</li></ul></div>
+  </div>
+</div></section>
+
+<section><div class="in narrow stack">
+  <span class="eyebrow">Sigilo em primeiro lugar</span>
+  <h2>Regras que vêm junto com a implementação.</h2>
+  <div class="rule"><span class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v13h14V9h-2zm-8-2a3 3 0 0 1 6 0v2H9V7z"/></svg></span><p><b>Nada clínico na IA.</b> Prontuário e conteúdo de sessão ficam fora. O atendimento automático cuida só da logística.</p></div>
+  <div class="rule"><span class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v13h14V9h-2zm-8-2a3 3 0 0 1 6 0v2H9V7z"/></svg></span><p><b>Suas senhas são suas.</b> A gente entra como colaborador e sai no fim, com um termo de entrega dos acessos.</p></div>
+  <div class="rule"><span class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v13h14V9h-2zm-8-2a3 3 0 0 1 6 0v2H9V7z"/></svg></span><p><b>Pensado para quem tem conselho profissional.</b> Para psicólogas, a configuração respeita as regras de divulgação do CFP.</p></div>
+</div></section>
+
+<section style="padding-top:0"><div class="in narrow stack">
+  <span class="eyebrow">Quem já fez</span>
+  <div class="case">
+    <p class="who">Terapeuta, Belo Horizonte</p>
+    <h3>Ela dizia que não se dava bem com internet.</h3>
+    <p>Montamos o site no ar, a loja online ligada à IA e a cópia de segurança automática.</p>
+    <p>Hoje ela mesma pede à IA para mudar o site, e muda.</p>
+    <p>Sem chamar ninguém.</p>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="in narrow">
+  <div class="author">
+    <img src="/assets/img/matheus-nattan.jpg" alt="Matheus Nattan" width="120" height="120">
+    <div class="stack" style="gap:10px">
+      <span class="eyebrow">Quem conduz</span>
+      <h3>Matheus Nattan, fundador da Imanto</h3>
+      <p>Mais de R$ 50 milhões vendidos no digital.</p>
+      <p>Opera a própria empresa com IA todos os dias: assistentes, servidor próprio e automações.</p>
+      <p>A implementação que você recebe é a mesma lógica, do tamanho do seu negócio.</p>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="in narrow">
+  <div class="invest">
+    <span class="eyebrow">Investimento</span>
+    <h2>Pagamento único, desenhado para o seu negócio.</h2>
+    <p>O valor depende dos módulos que fazem sentido para você.</p>
+    <p>Na conversa de diagnóstico, o consultor monta a proposta e mostra a conta completa, inclusive o custo mensal das ferramentas, que você paga direto a elas.</p>
+    <p>Dá para parcelar.</p>
+    <div><a class="btn js-wa" href="https://wa.me/5531960000391?text=Ol%C3%A1!%20Quero%20falar%20com%20um%20consultor%20sobre%20a%20implementa%C3%A7%C3%A3o%20de%20IA."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4.1.1.1.8-.1 1.4z"/></svg>Falar com um consultor</a></div>
+    <p class="cta-note">Vagas limitadas por mês, para cada implementação ter atenção de verdade.</p>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="in narrow stack">
+  <span class="eyebrow">Perguntas frequentes</span>
+  <h2>O que costumam perguntar.</h2>
+  <div class="faq">
+    <details><summary>Eu não sou de tecnologia. Vou conseguir?</summary><p>É para você que isso foi feito. A parte difícil a gente monta. O que você aprende é conversar com a IA em português, como numa mensagem.</p></details>
+    <details><summary>Preciso de computador?</summary><p>Sim. A sua assistente de IA roda no computador, Mac ou Windows. No celular você usa o assistente e o WhatsApp.</p></details>
+    <details><summary>Quanto tempo eu preciso separar?</summary><p>Uma hora e meia por semana nas quatro semanas de montagem. No acompanhamento, uma sessão a cada 15 dias.</p></details>
+    <details><summary>E se algo parar de funcionar depois?</summary><p>Tem cópia de segurança diária, acompanhamento por 90 dias e um ano de aulas gravadas. E como tudo está no seu nome, qualquer pessoa pode te ajudar no futuro.</p></details>
+    <details><summary>A IA vai falar com meus pacientes sobre a terapia?</summary><p>Não. Por regra, o atendimento automático cuida só de agenda, horários e dúvidas gerais. Conteúdo clínico e prontuário ficam fora da IA.</p></details>
+  </div>
+</div></section>
+
+<section class="final"><div class="in narrow stack">
+  <h2>Vamos desenhar a sua estrutura?</h2>
+  <p class="lead">Conte como é a sua rotina. O consultor responde e marca a conversa de diagnóstico.</p>
+  <div><a class="btn js-wa" href="https://wa.me/5531960000391?text=Ol%C3%A1!%20Quero%20falar%20com%20um%20consultor%20sobre%20a%20implementa%C3%A7%C3%A3o%20de%20IA."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4.1.1.1.8-.1 1.4z"/></svg>Falar com um consultor</a></div>
+  <p class="cta-note">Atendemos todo o Brasil, online.</p>
+</div></section>
+
+<footer><div class="in">
+  <img src="/logo-kit/imanto-h-branco.svg" alt="Imanto">
+  <span>contato@imanto.com.br · Belo Horizonte, MG</span>
+  <span><a href="/privacidade/">Privacidade</a> · <a href="/termos/">Termos</a></span>
+</div></footer>
+
+<div class="float"><a class="btn js-wa" href="https://wa.me/5531960000391?text=Ol%C3%A1!%20Quero%20falar%20com%20um%20consultor%20sobre%20a%20implementa%C3%A7%C3%A3o%20de%20IA.">Falar com um consultor</a></div>
+
+<script>
+// Leva utm_* e fbclid da URL para a mensagem do WhatsApp, para saber de onde veio o contato.
+(function(){
+  try{
+    var q=new URLSearchParams(location.search),orig=[];
+    ['utm_source','utm_campaign','utm_content'].forEach(function(k){if(q.get(k))orig.push(q.get(k));});
+    if(!orig.length)return;
+    document.querySelectorAll('.js-wa').forEach(function(a){
+      var u=new URL(a.href),t=u.searchParams.get('text')||'';
+      u.searchParams.set('text',t+' (ref: '+orig.join(' / ')+')');a.href=u.toString();
+    });
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
