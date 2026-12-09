@@ -15,7 +15,7 @@ TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 for f in index.html 404.html robots.txt sitemap.xml _headers \
          assets/site.css assets/site.js assets/imanto-og-2026-12.jpg \
          assets/imanto-favicon-16.png assets/imanto-favicon-32.png assets/imanto-favicon-192.png assets/imanto-favicon-512.png \
-         assets/img/ilu-campo-a-16x9.webp assets/img/ilu-aurora-b-1x1.webp assets/img/matheus-nattan-2026-12.jpg \
+         assets/img/ilu-campo-a-16x9.webp assets/img/ilu-aurora-b-1x1.webp assets/img/matheus-nattan-2026-12b.jpg \
          logo-kit/imanto-h-cor-claro.svg logo-kit/imanto-h-branco.svg; do
   mkdir -p "$TMP/$(dirname "$f")"; cp "$SITE/$f" "$TMP/$f"
 done
