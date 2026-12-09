@@ -157,6 +157,37 @@
       </div>
     </div>
   </section>
+  <!-- CONTATO -->
+  <section id="contato" class="sec-dark">
+    <div class="wrap apply">
+      <div class="reveal">
+        <p class="eyebrow">Contato</p>
+        <h2>Fale com a gente.</h2>
+        <p class="lede">Para conversar com a Imanto, deixe uma mensagem aqui ou escreva para <a href="mailto:fale@imanto.com.br" style="color:#fff;text-decoration:underline">fale@imanto.com.br</a>.</p>
+      </div>
+      <div class="form reveal">
+        <form id="form-contato" class="form__body" data-form="contato" data-assunto="Contato" action="https://form.imanto.com.br/contato" method="post" novalidate>
+          <div class="form__grid">
+            <div class="field"><label for="c-nome">Nome</label><input id="c-nome" name="nome" autocomplete="name" required maxlength="120" /></div>
+            <div class="field"><label for="c-email">E-mail</label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="160" /></div>
+            <div class="field form__full"><label for="c-empresa">Empresa <small>(opcional)</small></label><input id="c-empresa" name="empresa" autocomplete="organization" maxlength="160" /></div>
+            <div class="field form__full"><label for="c-msg">Mensagem</label><textarea id="c-msg" name="mensagem" required maxlength="2000"></textarea></div>
+            <div class="hp" aria-hidden="true"><label for="c-hp">Não preencha</label><input id="c-hp" name="empresa_url" tabindex="-1" autocomplete="off" /></div>
+            <div class="form__full"><label class="check"><input type="checkbox" name="consentimento" value="sim" required /> <span>Autorizo a Imanto a usar estes dados só para responder a este contato.</span></label></div>
+          </div>
+          <div class="form__foot">
+            <span class="form__note">Seus dados ficam só com a Imanto.</span>
+            <button type="submit" class="btn btn--solid">Enviar</button>
+          </div>
+          <p class="form__msg" role="alert"></p>
+        </form>
+        <div class="form__ok" role="status" aria-live="polite">
+          <h3>Mensagem recebida.</h3>
+          <p>Obrigado pelo contato. A gente responde no e-mail que você informou.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
